@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CME Marketplace - Cashback Revolution Starts Here</title>
+    <style>
+        :root {
+            --primary: #0369a1;
+            --secondary: #0d9488;
+            --accent: #7dd3fc;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --background: #f8fafc;
+            --white: #ffffff;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            padding: 2rem 0 1rem;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .tagline {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Email Form */
+        .email-form {
+            max-width: 500px;
+            margin: 0 auto 3rem;
+        }
+
+        .form-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .email-input {
+            flex: 1;
+            padding: 16px 20px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+            background: var(--white);
+        }
+
+        .email-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(3, 105, 161, 0.1);
+        }
+
+        .submit-button {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 16px 32px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .submit-button:hover {
+            background: #075985;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(3, 105, 161, 0.3);
+        }
+
+        /* Social Proof */
+        .social-proof {
+            text-align: center;
+            margin: 2rem auto 3rem;
+            max-width: 600px;
+        }
+
+        .users-count {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+        }
+
+        .number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+        }
+
+        .label {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .testimonial {
+            font-style: italic;
+            color: var(--text);
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--secondary);
+        }
+
+        /* Enhanced Benefits */
+        .enhanced-benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 4rem auto;
+            max-width: 1000px;
+        }
+
+        .benefit-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            border-top: 4px solid var(--secondary);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .benefit-card .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-card h3 {
+            color: var(--text);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .benefit-card p {
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        /* Trust Badges */
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 3rem auto;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--white);
+            padding: 1rem 1.5rem;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        /* FAQ */
+        .faq {
+            max-width: 800px;
+            margin: 4rem auto;
+            padding: 0 1rem;
+        }
+
+        .faq h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--text);
+            font-size: 2rem;
+        }
+
+        .faq-item {
+            background: var(--white);
+            margin-bottom: 1rem;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .faq-item h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .faq-item p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 0 2rem;
+            color: var(--text-light);
+            border-top: 1px solid var(--border);
+            margin-top: auto;
+            background: var(--white);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Progress Bar */
+        .progress-section {
+            max-width: 500px;
+            margin: 2rem auto 3rem;
+        }
+
+        .progress-label {
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            background: var(--border);
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            height: 100%;
+            width: 42%;
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-top: 0.5rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .form-group {
+                flex-direction: column;
+            }
+            
+            .enhanced-benefits {
+                grid-template-columns: 1fr;
+            }
+            
+            .trust-badges {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .benefit-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">CME</div>
+            <div class="tagline">The Future of E-commerce Rewards</div>
+        </header>
+
+        <section class="hero">
+            <h1>Join CME Marketplace Revolution</h1>
+            <p>Be among the first to get exclusive updates, early access, and revolutionary cashback opportunities!</p>
+            
+            <!-- Progress Bar -->
+            <div class="progress-section">
+                <div class="progress-label">Early Bird Spots Filling Fast!</div>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <div class="progress-text">2,847 of 5,000 spots claimed</div>
+            </div>
+
+            <!-- Email Form -->
+            <div class="email-form">
+                <form id="emailForm">
+                    <div class="form-group">
+                        <input type="email" class="email-input" placeholder="Enter your best email" required>
+                        <button type="submit" class="submit-button">Get Early Access</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Social Proof -->
+            <div class="social-proof">
+                <div class="users-count">
+                    <span class="number">2,847</span>
+                    <span class="label">early adopters already joined</span>
+                </div>
+                <div class="testimonial">
+                    "Finally a marketplace that truly rewards its community. Can't wait for the launch!"
+                </div>
+            </div>
+        </section>
+
+        <!-- Enhanced Benefits -->
+        <div class="enhanced-benefits">
+            <div class="benefit-card">
+                <div class="icon">🎁</div>
+                <h3>Exclusive Early Bird Bonus</h3>
+                <p>First 5,000 subscribers receive 100 CME tokens + permanent 2% platform discount</p>
+            </div>
+            <div class="benefit-card">
+                <div class="icon">📈</div>
+                <h3>Growth-Oriented Cashback</h3>
+                <p>Your rewards are in cryptocurrency that can appreciate in value over time</p>
+            </div>
+            <div class="benefit-card">
+                <div class="icon">🌍</div>
+                <h3>Seamless EU Experience</h3>
+                <p>Fast 3-7 day shipping with real-time tracking across all European countries</p>
+            </div>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="trust-badges">
+            <div class="badge">🔒 SSL Secure & Encrypted</div>
+            <div class="badge">📧 No Spam, Unsubscribe Anytime</div>
+            <div class="badge">💰 Real Cashback, Real Value</div>
+        </div>
+
+        <!-- FAQ -->
+        <section class="faq">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-item">
+                <h3>How does the crypto cashback work?</h3>
+                <p>You earn a percentage of every purchase back in CME tokens. Unlike traditional cashback, these tokens can grow in value as the platform expands, giving you potential additional earnings.</p>
+            </div>
+            <div class="faq-item">
+                <h3>When will CME Marketplace officially launch?</h3>
+                <p>We're targeting Q2 2024. Early subscribers will receive notification 48 hours before the public launch and get exclusive founding member benefits.</p>
+            </div>
+            <div class="faq-item">
+                <h3>What makes CME different from other marketplaces?</h3>
+                <p>We combine competitive pricing (10-20% below major competitors) with a revolutionary reward system that lets you participate in the platform's success through token appreciation.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Is there any cost to join the early access list?</h3>
+                <p>Absolutely free! You're just reserving your spot for exclusive benefits and early notification. No credit card required.</p>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Contact Us</a>
+            <a href="#">For Investors</a>
+        </div>
+        <p>© 2024 CME Marketplace. All rights reserved.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Building the future of e-commerce, together.</p>
+    </footer>
+
+    <script>
+        document.getElementById('emailForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('.email-input').value;
+            
+            // Enhanced validation
+            if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+                alert('Please enter a valid email address.');
+                return;
+            }
+            
+            // Simulate API call
+            const submitBtn = this.querySelector('.submit-button');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Subscribing...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                alert(`🎉 Welcome to the revolution! We've sent a confirmation to ${email}. Check your inbox for next steps.`);
+                this.querySelector('.email-input').value = '';
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+                
+                // Update counter
+                const counter = document.querySelector('.number');
+                const currentCount = parseInt(counter.textContent.replace(',', ''));
+                counter.textContent = (currentCount + 1).toLocaleString();
+                
+                // Update progress bar
+                const progressFill = document.querySelector('.progress-fill');
+                const progressText = document.querySelector('.progress-text');
+                const newWidth = ((currentCount + 1) / 5000) * 100;
+                progressFill.style.width = `${newWidth}%`;
+                progressText.textContent = `${currentCount + 1} of 5,000 spots claimed`;
+                
+            }, 1500);
+        });
+
+        // Animate progress bar on load
+        window.addEventListener('load', () => {
+            const progressFill = document.querySelector('.progress-fill');
+            progressFill.style.width = '42%';
+        });
+    </script>
+</body>
+</html>
